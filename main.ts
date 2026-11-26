@@ -32,17 +32,15 @@
 // 1–8 character gate, however the gate counts (code points or UTF-16 units:
 // JS .length is 2, a single surrogate pair).
 
-import { chmodSync, mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const ENTRY = "🗻";
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
-mkdirSync(outDir, { recursive: true, mode: 0o755 });
-chmodSync(outDir, 0o755);
+mkdirSync(outDir, { recursive: true });
 const outPath = join(outDir, "entry.txt");
-writeFileSync(outPath, ENTRY, { encoding: "utf8", mode: 0o644 });
-chmodSync(outPath, 0o644);
+writeFileSync(outPath, ENTRY, { encoding: "utf8" });
 
 console.log(ENTRY);
 process.exit(0);
